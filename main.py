@@ -4,7 +4,7 @@ from typing import Optional, List
 
 app = FastAPI(title="Mon API CRUD")
 
-# --- Le "schéma" : ce à quoi doit ressembler un item ---
+#  Le "schéma" 
 class Item(BaseModel):
     id: int
     name: str
@@ -16,11 +16,11 @@ class ItemCreate(BaseModel):
     description: Optional[str] = None
     price: int
 
-# --- Notre "base de données" : une simple liste en mémoire ---
+#  Notre base de données
 items_db: List[Item] = []
 next_id = 1
 
-# --- CREATE : ajouter un item ---
+# CREATE 
 @app.post("/items/", response_model=Item)
 def create_item(item: ItemCreate):
     global next_id
@@ -29,12 +29,12 @@ def create_item(item: ItemCreate):
     next_id += 1
     return new_item
 
-# --- READ : lister tous les items ---
+# READ : lister tous les items 
 @app.get("/items/", response_model=List[Item])
 def read_items():
     return items_db
 
-# --- READ : récupérer un seul item par son id ---
+# READ : récupérer un seul item par son id
 @app.get("/items/{item_id}", response_model=Item)
 def read_item(item_id: int):
     for item in items_db:
@@ -42,7 +42,7 @@ def read_item(item_id: int):
             return item
     raise HTTPException(status_code=404, detail="Item non trouvé")
 
-# --- UPDATE : modifier un item existant ---
+# UPDATE : modifier un item existant 
 @app.put("/items/{item_id}", response_model=Item)
 def update_item(item_id: int, updated_item: ItemCreate):
     for index, item in enumerate(items_db):
@@ -53,7 +53,7 @@ def update_item(item_id: int, updated_item: ItemCreate):
             return items_db[index]
     raise HTTPException(status_code=404, detail="Item non trouvé")
 
-# --- DELETE : supprimer un item ---
+#  DELETE : supprimer un item 
 @app.delete("/items/{item_id}")
 def delete_item(item_id: int):
     for index, item in enumerate(items_db):
